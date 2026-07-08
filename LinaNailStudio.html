@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lina Nail Studio - Agendamento</title>
+<style>
+body{font-family:Segoe UI,Tahoma,sans-serif;background:#f3effa;margin:0;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.container{background:#fff;border-radius:20px;box-shadow:0 12px 30px rgba(142,68,173,.15);padding:30px;width:100%;max-width:440px;border-top:8px solid #a370cc;box-sizing:border-box}
+.header-studio{position:relative;text-align:center;margin-bottom:25px}
+.instagram-area{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:15px auto;gap:6px}
+.instagram-link{width:48px;height:48px;animation:pulse 1.8s infinite;transition:.3s}
+.instagram-link:hover{transform:scale(1.1)}
+.instagram-icon{width:100%;height:100%;object-fit:contain}
+.instagram-text{font-size:12px;color:#8a4fba;font-weight:600;text-align:center}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.logo-img{max-width:150px;height:auto;display:block;margin:0 auto 15px}
+.logo-tag{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:#a370cc;font-weight:bold}
+
+/* Estilo da Tabela de Preços com Imagens */
+.tabela-precos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+    background: #faf8ff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #e2d9ee;
+}
+.tabela-precos th {
+    background: #a370cc;
+    color: #fff;
+    font-weight: 600;
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+.tabela-precos td {
+    padding: 10px;
+    border-bottom: 1px solid #e2d9ee;
+    font-size: 14px;
+    color: #4a4a4a;
+    vertical-align: middle;
+}
+.tabela-precos tr:last-child td {
+    border-bottom: none;
+}
+.td-servico {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.table-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid #e2d9ee;
+}
+.tabela-precos .preco {
+    font-weight: bold;
+    color: #8a4fba;
+    text-align: right;
+}
+
+/* Estilos do Formulário */
+.form-group{margin-bottom:18px}
+label{display:block;margin-bottom:8px;font-weight:600}
+input,select{width:100%;padding:12px 15px;border:2px solid #e2d9ee;border-radius:10px;box-sizing:border-box;font-size:16px;background:#faf8ff}
+
+/* Novo Estilo dos Botões de Horário (Grade Visual) */
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 5px;
+}
+.hora-option {
+    padding: 12px 5px;
+    border: 2px solid #e2d9ee;
+    border-radius: 10px;
+    background: #faf8ff;
+    color: #4a4a4a;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.hora-option:hover:not(.ocupado) {
+    border-color: #a370cc;
+    background: #f3effa;
+}
+.hora-option.selecionado {
+    background: #8a4fba;
+    color: #fff;
+    border-color: #8a4fba;
+}
+.hora-option.ocupado {
+    background: #f0f0f0;
+    color: #b5b5b5;
+    border-color: #e0e0e0;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.btn-agenda{width:100%;background:#8a4fba;color:#fff;border:none;padding:16px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+
+/* Estilo do link de Localização */
+.loc-area {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px dashed #e2d9ee;
+}
+.loc-link {
+    color: #8a4fba;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header-studio">
+    <img src="./logo.png" class="logo-img" alt="Logo Lina Nail Studio">
+    <div class="instagram-area">
+        <a href="https://www.instagram.com/lina_nail383?igsh=MWR6aDQ5ZWRvaG5mMg==" target="_blank" class="instagram-link" aria-label="Acesse nosso perfil no Instagram">
+            <img src="./instagram.png" class="instagram-icon" alt="Ícone do Instagram">
+        </a>
+        <span class="instagram-text">Siga-nos no Instagram</span>
+    </div>
+    <div class="logo-tag">Agendamento de Horários</div>
+</div>
+
+<table class="tabela-precos">
+    <thead>
+        <tr>
+            <th>Serviço</th>
+            <th style="text-align: right;">Valor</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <div class="td-servico">
+                    <img src="./servico_um.png" class="table-thumb" alt="Exemplo de Postiça Realista">
+                    <span>Postiça Realista</span>
+                </div>
+            </td>
+            <td class="preco">R$ 60,00</td>
+        </tr>
+        <tr>
+            <td>
+                <div class="td-servico">
+                    <img src="./servico_dois.png" class="table-thumb" alt="Exemplo de Esmaltação em Gel">
+                    <span>Esmaltação em Gel</span>
+                </div>
+            </td>
+            <td class="preco">R$ 30,00</td>
+        </tr>
+        <tr>
+            <td>
+                <div class="td-servico">
+                    <img src="./servico_tres.png" class="table-thumb" alt="Exemplo de Esmaltação em Gel + Decoração">
+                    <span>Esmaltação em Gel + Decoração</span>
+                </div>
+            </td>
+            <td class="preco">R$ 45,00</td>
+        </tr>
+        <tr>
+            <td>
+                <div class="td-servico">
+                    <img src="./servico_quatro.png" class="table-thumb" alt="Exemplo de Pé e Postiça Realista">
+                    <span>Pé e Postiça Realista</span>
+                </div>
+            </td>
+            <td class="preco">R$ 80,00</td>
+        </tr>
+        <tr>
+            <td>
+                <div class="td-servico">
+                    <img src="./servico_cinco.png" class="table-thumb" alt="Exemplo de Pé + Mão">
+                    <span>Pé + Mão</span>
+                </div>
+            </td>
+            <td class="preco">R$ 50,00</td>
+        </tr>
+    </tbody>
+</table>
+
+<form id="formAgendamento">
+    <div class="form-group">
+        <label for="nome">Nome da Cliente:</label>
+        <input type="text" id="nome" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="servico">Serviço Desejado:</label>
+        <select id="servico" required>
+            <option value="">Selecione...</option>
+            <option value="Postiça Realista">Postiça Realista</option>
+            <option value="Esmaltação em Gel">Esmaltação em Gel</option>
+            <option value="Esmaltação em Gel + Decoração">Esmaltação em Gel + Decoração</option>
+            <option value="Pé e Postiça Realista">Pé e Postiça Realista</option>
+            <option value="Pé + Mão">Pé + Mão</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label for="data">Escolha o Dia:</label>
+        <input type="date" id="data" required>
+    </div>
+    
+    <div class="form-group">
+        <label>Escolha o Horário:</label>
+        <div class="horarios-grid" id="containerHorarios">
+            <div class="hora-option" data-hora="07:00">07:00</div>
+            <div class="hora-option" data-hora="08:00">08:00</div>
+            <div class="hora-option" data-hora="09:00">09:00</div>
+            <div class="hora-option" data-hora="10:00">10:00</div>
+            <div class="hora-option" data-hora="11:00">11:00</div>
+            <div class="hora-option" data-hora="13:00">13:00</div>
+        </div>
+    </div>
+    
+    <button type="submit" class="btn-agenda">Enviar via WhatsApp</button>
+</form>
+
+<div class="loc-area">
+    <a href="https://www.google.com/maps/search/?api=1&query=Estr+Doutor+Mauricio+199+Itinga+Lauro+de+Freitas+BA" target="_blank" class="loc-link">
+        📍 Localização
+    </a>
+</div>
+
+</div>
+<script>
+const hoje = new Date();
+const ano = hoje.getFullYear();
+const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+const dia = String(hoje.getDate()).padStart(2, '0');
+document.getElementById('data').min = `${ano}-${mes}-${dia}`;
+
+let horarioSelecionado = "";
+const blocosHora = document.querySelectorAll('.hora-option');
+
+blocosHora.forEach(bloco => {
+    bloco.addEventListener('click', function() {
+        if (this.classList.contains('ocupado')) return;
+        blocosHora.forEach(b => b.classList.remove('selecionado'));
+        this.classList.add('selecionado');
+        horarioSelecionado = this.getAttribute('data-hora');
+    });
+});
+
+document.getElementById('formAgendamento').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    if (!horarioSelecionado) {
+        alert("Por favor, selecione um horário disponível.");
+        return;
+    }
+    
+    const nomeInput = document.getElementById('nome').value;
+    const servicoInput = document.getElementById('servico').value;
+    const dataInput = document.getElementById('data').value.split('-').reverse().join('/');
+    
+    const msg = `Olá, Lina! Vim pelo site. Gostaria de agendar um horário:\n\n*Cliente:* ${nomeInput}\n*Serviço:* ${servicoInput}\n*Data:* ${dataInput}\n*Horário:* ${horarioSelecionado}`;
+    
+    window.open(`https://wa.me/5571982858968?text=${encodeURIComponent(msg)}`, '_blank');
+});
+</script>
+</body>
+</html>
